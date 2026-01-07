@@ -1,0 +1,150 @@
+<!-- MODAL -->
+<div id="modal" onclick="this.style.display='none'">
+<img id="modalImg">
+</div>
+
+<script>
+const valid=["16.07.2025","16.07.25","16.07","16/07","16/07/2025","16/07/25"];
+
+function check(){
+if(valid.includes(pass.value.trim())){
+lock.style.display="none";
+google.style.display="block";
+}
+}
+
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.style.display="none");
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(id).style.display="block";
+}
+
+function openImg(src){
+modal.style.display="flex";
+modalImg.src=src;
+}
+
+function openLetter(){
+letter.innerHTML="<p>İYİ Kİ DOĞDUN SEVGİLİM... 💖</p><ol>"+Array.from({length:100},(_,i)=>`<li>Seni ${i+1}. kez seçme sebebim, kalbime her baktığımda seni bulmam.</li>`).join("")+"</ol>";
+}
+
+/* DATE */
+function updateTime(){
+const start=new Date(2025,6,16,13,0,0);
+const now=new Date();
+let months=(now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+let days=now.getDate()-start.getDate();
+if(days<0){months--;days+=30}
+const diff=now-start;
+const h=Math.floor(diff/36e5)%24;
+const m=Math.floor(diff/6e4)%60;
+const s=Math.floor(diff/1e3)%60;
+timeText.innerHTML=`⏳ ${months} ay ${days} gün<br>${h} saat ${m} dakika ${s} saniye`;
+}
+setInterval(updateTime,1000);updateTime();
+</script>
+
+</body>
+</html>d="search" value="dünyanın en güzel kızı">
+
+<div id="tabs">
+<button class="active" onclick="show('img',this)">Fotoğraflar</button>
+<button onclick="show('news',this)">Haberler</button>
+<button onclick="show('music',this)">Müzik</button>
+<button onclick="show('date',this)">Tarih</button>
+</div>
+
+<!-- IMAGES -->
+<div id="img" class="section" style="display:block">
+<div class="grid">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+<img src="foto7.jpg">
+<img src="foto8.jpg">
+</div>
+</div>
+
+<!-- NEWS -->
+<div id="news" class="section">
+<button onclick="openLetter()">Zarfı Aç</button>
+<p id="letter"></p>
+</div>
+
+<!-- MUSIC -->
+<div id="music" class="section">
+<p>sana karşı hislerimi en çok yansıtan ve sözlerinde seni bulduğum şarkı bu olduğu için seçtim</p>
+<button onclick="playMusic()">▶ Müziği Çal</button>
+<audio id="song" src="sarki.mp3"></audio>
+</div>
+
+<!-- DATE -->
+<div id="date" class="section">
+<h3>⏳ Birlikte Geçen Süre</h3>
+<p id="timeText" style="font-size:18px;margin-top:15px"></p>
+</div>
+
+</div>
+
+<script>
+const valid=["16.07.2025","16.07.25","16.07","16/07","16/07/2025","16/07/25"];
+
+function check(){
+if(valid.includes(pass.value.trim())){
+lock.style.display="none";
+google.style.display="block";
+}else alert("Yanlış");
+}
+
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.style.display="none");
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(id).style.display="block";
+}
+
+function openLetter(){
+letter.innerText="İYİ Kİ DOĞDUN SEVGİLİM. SENİ ÇOK SEVİYORUM. İYİ Kİ HAYATIMA GİRDİN. İYİ Kİ VARSIN.";
+}
+
+function playMusic(){
+document.getElementById("song").play();
+}
+
+/* DATE COUNTER – YIL YOK */
+function updateTime(){
+const start=new Date(2025,6,16,13,0,0); // 16 Temmuz 2025 13:00
+const now=new Date();
+
+let months=(now.getFullYear()-start.getFullYear())*12+(now.getMonth()-start.getMonth());
+let days=now.getDate()-start.getDate();
+
+if(days<0){
+months--;
+const prevMonthDays=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+days+=prevMonthDays;
+}
+
+const diff=now-start;
+const hours=Math.floor(diff/(1000*60*60))%24;
+const minutes=Math.floor(diff/(1000*60))%60;
+const seconds=Math.floor(diff/1000)%60;
+
+document.getElementById("timeText").innerHTML=
+`⏳ <b>${months}</b> ay 
+<b>${days}</b> gün<br>
+<b>${hours}</b> saat 
+<b>${minutes}</b> dakika 
+<b>${seconds}</b> saniyedir birlikteyiz 💞`;
+}
+
+setInterval(updateTime,1000);
+updateTime();
+</script>
+
+</body>
+</html>
